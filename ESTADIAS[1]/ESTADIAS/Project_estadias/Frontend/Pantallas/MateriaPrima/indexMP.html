@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Materia Prima | Panel CRUD</title>
+  <link rel="stylesheet" href="../../CSS/materiaprima.css" />
+  <style>
+    .mp-section { display: none; margin-bottom: 32px; }
+    .mp-section.active { display: block; }
+    .mp-nav { margin-bottom: 24px; }
+    .mp-btn.active { background: #007BFF; color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Contenedor global para notificaciones -->
+  <div id="mensaje-global" class="mensaje"></div>
+
+  <header class="mp-header">
+    <h1>Gestión de Materia Prima</h1>
+    <nav class="mp-nav">
+      <button data-target="lista-mp" id="btn-listar" class="mp-btn active">Lista</button>
+      <button data-target="form-agregar" id="btn-agregar" class="mp-btn">Agregar</button>
+      <button data-target="form-actualizar" id="btn-actualizar" class="mp-btn">Actualizar</button>
+      <button data-target="form-eliminar" id="btn-eliminar" class="mp-btn">Eliminar</button>
+      <a href="../index.html" class="mp-btn home-btn" title="Menú principal">&#127968;</a>
+    </nav>
+  </header>
+
+  <main class="mp-main">
+    <!-- Lista -->
+    <section id="lista-mp" class="mp-section active">
+      <h2>Lista de Materia Prima</h2>
+      <table id="tabla-mp">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Clave</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Proveedor</th>
+            <th>Descripción</th>
+            <th>Estatus</th>
+            <th>Número Factura</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Agregar -->
+    <section id="form-agregar" class="mp-section">
+      <h2>Agregar Materia Prima</h2>
+      <form id="agregar-mp">
+        <input type="text" name="clave" placeholder="Clave" required>
+        <input type="text" name="nombre_material" placeholder="Nombre del material" required>
+        <input type="number" name="cantidad" placeholder="Cantidad" required min="1" step="1">
+        <input type="number" name="precio" placeholder="Precio" required min="0" step="0.01">
+        <input type="number" name="proveedor" placeholder="ID Proveedor" required min="1" step="1">
+        <textarea name="descripcion" placeholder="Descripción"></textarea>
+        <input type="number" name="estatus" placeholder="Estatus (0/1)" required min="0" max="1">
+        <input type="text" name="numero_factura" placeholder="Número de factura">
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <!-- Actualizar -->
+    <section id="form-actualizar" class="mp-section">
+      <h2>Actualizar Materia Prima</h2>
+      <form id="actualizar-mp">
+        <input type="number" name="id_m" placeholder="ID Materia Prima" required min="1" step="1">
+        <input type="text" name="clave" placeholder="Nueva Clave">
+        <input type="text" name="nombre_material" placeholder="Nuevo Nombre">
+        <input type="number" name="cantidad" placeholder="Nueva Cantidad" min="1" step="1">
+        <input type="number" name="precio" placeholder="Nuevo Precio" min="0" step="0.01">
+        <input type="number" name="proveedor" placeholder="Nuevo ID Proveedor" min="1" step="1">
+        <textarea name="descripcion" placeholder="Nueva Descripción"></textarea>
+        <input type="number" name="estatus" placeholder="Nuevo Estatus (0/1)" min="0" max="1">
+        <input type="text" name="numero_factura" placeholder="Nuevo Número Factura">
+        <button type="submit">Actualizar</button>
+      </form>
+    </section>
+
+    <!-- Eliminar -->
+    <section id="form-eliminar" class="mp-section">
+      <h2>Eliminar Materia Prima (Borrado lógico)</h2>
+      <form id="eliminar-mp">
+        <input type="number" name="id_m" placeholder="ID Materia Prima" required min="1" step="1">
+        <button type="submit">Eliminar</button>
+      </form>
+      <p class="info-borrado">
+        * La materia prima no se elimina físicamente, solo se marca como inactiva.
+      </p>
+    </section>
+  </main>
+
+  <script src="../../JS/materiaprima.js"></script>
+</body>
+</html>

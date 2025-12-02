@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquinados Industriales Guadiana</title>
+  <link rel="stylesheet" href="../../CSS/styles.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+  <!-- ===== Botón del menú lateral ===== -->
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <!-- ===== Menú lateral ===== -->
+  <aside class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeMenu">×</button>
+    <h2>Menú</h2>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+      <a href="../Login.html" class="login-btn">Login</a>
+    </nav>
+  </aside>
+
+  <header>
+    <h1 data-aos="fade-down">Maquinados Industriales Guadiana</h1>
+    <nav data-aos="fade-down" data-aos-delay="300">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-text" data-aos="zoom-in">
+      <h2>Excelencia en torno, fresadora y soldadura</h2>
+      <p>Más de 20 años brindando calidad y precisión industrial.</p>
+      <button id="btnContacto">Solicita tu cotización</button>
+    </div>
+  </section>
+
+  <section id="servicios" class="servicios">
+    <h2 data-aos="fade-up">Nuestros Servicios</h2>
+    <div class="cards">
+      <div class="card" data-aos="flip-left">
+        <img src="../../IMG/torno.jpg" alt="Torno">
+        <h3>Torno</h3>
+        <p>Precisión en piezas metálicas y componentes industriales.</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">
+        <img src="../../IMG/fresadora.webp" alt="Fresadora">
+        <h3>Fresadora</h3>
+        <p>Fabricación y acabado de piezas con máxima exactitud.</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="400">
+        <img src="../../IMG/soldadura.png" alt="Soldadura">
+        <h3>Soldadura</h3>
+        <p>Servicios de soldadura profesional MIG, TIG y por arco.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="galeria">
+    <h2 data-aos="fade-up">Galería</h2>
+    <div class="slider" data-aos="zoom-in">
+      <div class="slides">
+        <img src="../../IMG/soldadura.png" alt="Máquina 1">
+        <img src="../../IMG/soldadura.png" alt="Máquina 2">
+        <img src="../../IMG/soldadura.png" alt="Máquina 3">
+        <img src="../../IMG/soldadura.png" alt="Máquina 4">
+      </div>
+      <div class="slider-controls">
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <h2 data-aos="fade-up">Contáctanos</h2>
+    <form id="contactForm" data-aos="fade-up" data-aos-delay="300">
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+      <input type="email" name="correo" placeholder="Correo electrónico" required>
+      <input type="tel" name="telefono" placeholder="Teléfono" required>
+      <textarea name="descripcion" placeholder="Descripción del trabajo" required></textarea>
+      <button type="submit">Enviar Solicitud</button>
+    </form>
+  </section>
+
+  <footer data-aos="fade-up">
+    <p>📍 C. Enrique Carrola Antuna No.912 OTE C.P. 34280 Col. J. Guadalupe Rodríguez</p>
+    <p>📞 618 829 40 18 | 🕓 L-V 9:00 a 18:00, S 9:00 a 13:00</p>
+    <p>© 2025 Maquinados Industriales Guadiana</p>
+  </footer>
+
+  <script src="../../JS/script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+</body>
+</html>

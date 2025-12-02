@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto | Taller de Torno y Soldadura</title>
+  <link rel="stylesheet" href="../../CSS/publi.css" />
+</head>
+<body>
+  <!-- ===== Barra lateral ===== -->
+  <aside id="sidebar" class="sidebar">
+    <button class="close-btn" onclick="toggleSidebar()">✖</button>
+    <nav class="sidebar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="empresa.html">Nuestra Empresa</a>
+      <a href="acerca.html">Acerca de Nosotros</a>
+      <a href="contacto.html" class="active">Contacto</a>
+      <a href="../Login.html">Iniciar sesión</a>
+    </nav>
+  </aside>
+
+  <!-- ===== Menú superior ===== -->
+  <header class="header">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="empresa.html">Nuestra Empresa</a>
+      <a href="acerca.html">Acerca de Nosotros</a>
+      <span class="nav-active">Contacto</span>
+      
+    </nav>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main class="main">
+    <h1>Contacto</h1>
+    <section class="contact-section">
+      <h2>Dirección</h2>
+      <p>
+        Blvd. Cnel. Enrique Carrola Antuna 1000,<br>
+        José Guadalupe Rodriguez,<br>
+        34280 Durango, Dgo.
+      </p>
+      <h2>Horario</h2>
+      <table class="contact-hours">  
+    <tr><td>Domingo</td><td>Cerrado</td></tr>  
+    <tr><td>Lunes</td><td>10 a.m.–7 p.m.</td></tr>  
+    <tr><td>Martes <span style="color:#00796b;">(Día de la Independencia)</span></td><td>10 a.m.–7 p.m.<br><small>Los horarios pueden variar</small></td></tr>  
+    <tr><td>Miércoles</td><td>10 a.m.–7 p.m.</td></tr>  
+    <tr><td>Jueves</td><td>10 a.m.–7 p.m.</td></tr>  
+    <tr><td>Viernes</td><td>10 a.m.–7 p.m.</td></tr>  
+    <tr><td>Sábado</td><td>Cerrado</td></tr>  
+</table>
+      <h2>Teléfono</h2>
+      <p>
+        <a href="tel:6188294018" class="contact-phone">618 829 4018</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Taller de Torno y Soldadura. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="../../JS/barra_lat.js"></script>
+</body>
+</html>

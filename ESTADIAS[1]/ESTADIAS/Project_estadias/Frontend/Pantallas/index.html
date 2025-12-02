@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú Principal</title>
+  <link rel="stylesheet" href="../CSS/indexs.css">
+</head>
+<body>
+  <header>
+    Menú Principal
+  </header>
+
+  <main>
+    <div class="card" id="card-herramientas">
+      <h2>🔧 Herramientas</h2>
+      <p>Gestión de herramientas disponibles.</p>
+    </div>
+    <div class="card" id="card-materia">
+      <h2>📦 Materia Prima</h2>
+      <p>Control y registro de materias primas.</p>
+    </div>
+    <div class="card" id="card-proveedores">
+      <h2>🏭 Proveedores</h2>
+      <p>Administración de proveedores registrados.</p>
+    </div>
+    <div class="card" id="card-usuarios">
+      <h2>👥 Usuarios</h2>
+      <p>Gestión de cuentas y accesos de usuarios.</p>
+    </div>
+    <div class="card" id="card-prestamos">
+      <h2>📑 Préstamo Herramienta</h2>
+      <p>Control de préstamos y devoluciones.</p>
+    </div>
+    <div class="card" id="card-valemateria">
+      <h2>📝 Vale de Materia</h2>
+      <p>Generación y control de vales de material.</p>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Sistema de Administración de Taller
+  </footer>
+
+  <script>
+    document.getElementById('card-proveedores').onclick = function() {
+      window.location.href = 'Provedor/indexp.html';
+    };
+  </script>
+  <script>
+    document.getElementById('card-herramientas').onclick = function() {
+      window.location.href = 'Herramientas/indexh.html';
+    };
+  </script>
+  <script>
+    document.getElementById('card-usuarios').onclick = function() {
+      window.location.href = 'Usuarios/indexu.html';
+    };
+  </script>
+  <script>
+    document.getElementById('card-prestamos').onclick = function() {
+      window.location.href = 'PrestramoHerramienta/indexPH.html';
+    };
+  </script>
+  <script>
+    document.getElementById('card-materia').onclick = function() {
+      window.location.href = 'MateriaPrima/indexMP.html';
+    };
+  </script>
+  <script>
+    document.getElementById('card-valemateria').onclick = function() {
+      window.location.href = 'valemateria/indexVM.html';
+    };
+  </script>
+</body>
+</html>

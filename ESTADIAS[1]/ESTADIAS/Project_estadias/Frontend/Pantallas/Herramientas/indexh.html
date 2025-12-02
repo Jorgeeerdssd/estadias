@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Herramientas | Panel CRUD</title>
+  <link rel="stylesheet" href="../../CSS/herramienta.css" />
+  <style>
+    /* Oculta todas las secciones excepto la activa */
+    .herr-section { display: none; margin-bottom: 32px; }
+    .herr-section.active { display: block; }
+    .herr-nav { margin-bottom: 24px; }
+    .herr-btn.active { background: #007BFF; color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Contenedor global para notificaciones -->
+  <div id="mensaje-global" class="mensaje"></div>
+
+  <header class="herr-header">
+    <h1>Gestión de Herramientas</h1>
+    <nav class="herr-nav">
+      <button data-target="lista-herramientas" id="btn-listar" class="herr-btn active">Lista de Herramientas</button>
+      <button data-target="form-agregar" id="btn-agregar" class="herr-btn">Agregar</button>
+      <button data-target="form-actualizar" id="btn-actualizar" class="herr-btn">Actualizar</button>
+      <button data-target="form-eliminar" id="btn-eliminar" class="herr-btn">Eliminar</button>
+      <a href="../index.html" class="herr-btn home-btn" title="Menú principal">&#127968;</a>
+    </nav>
+  </header>
+
+  <main class="herr-main">
+    <!-- Lista de herramientas -->
+    <section id="lista-herramientas" class="herr-section active">
+      <h2>Lista de Herramientas</h2>
+      <table id="tabla-herramientas">
+        <thead>
+          <tr>
+            <th>Clave</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Proveedor</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Formulario Agregar -->
+    <section id="form-agregar" class="herr-section">
+      <h2>Agregar Herramienta</h2>
+      <form id="agregar-herramienta">
+        <input type="text" name="clave" placeholder="Clave" required>
+        <input type="text" name="nombre_herramienta" placeholder="Nombre de la herramienta" required>
+        <input type="number" name="cantidad" placeholder="Cantidad" required min="1" step="1">
+        <textarea name="descripcion" placeholder="Descripción"></textarea>
+        <input type="number" name="precio" placeholder="Precio" required min="0" step="0.01">
+        <input type="number" name="proveedor" placeholder="ID Proveedor" required min="1" step="1">
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <!-- Formulario Actualizar -->
+    <section id="form-actualizar" class="herr-section">
+      <h2>Actualizar Herramienta</h2>
+      <form id="actualizar-herramienta">
+        <input type="number" name="id_herramienta" placeholder="ID Herramienta" required min="1" step="1">
+        <input type="text" name="clave" placeholder="Nueva Clave">
+        <input type="text" name="nombre_herramienta" placeholder="Nuevo Nombre">
+        <input type="number" name="cantidad" placeholder="Nueva Cantidad" min="1" step="1">
+        <textarea name="descripcion" placeholder="Nueva Descripción"></textarea>
+        <input type="number" name="precio" placeholder="Nuevo Precio" min="0" step="0.01">
+        <input type="number" name="proveedor" placeholder="Nuevo ID Proveedor" min="1" step="1">
+        <button type="submit">Actualizar</button>
+      </form>
+    </section>
+
+    <!-- Formulario Eliminar (borrado lógico) -->
+    <section id="form-eliminar" class="herr-section">
+      <h2>Eliminar Herramienta (Borrado lógico)</h2>
+      <form id="eliminar-herramienta">
+        <input type="number" name="id_herramienta" placeholder="ID Herramienta" required min="1" step="1">
+        <button type="submit">Eliminar</button>
+      </form>
+
+      <p class="info-borrado">
+        * La herramienta no se elimina físicamente, solo se marca como inactiva.
+      </p>
+    </section>
+  </main>
+
+  <script src="../../JS/herramienta.js"></script>
+</body>
+</html>

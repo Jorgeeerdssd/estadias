@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Préstamos | Panel CRUD</title>
+  <link rel="stylesheet" href="../../CSS/prestamoh.css" />
+  <style>
+    /* Oculta todas las secciones excepto la activa */
+    .prest-section { display: none; margin-bottom: 32px; }
+    .prest-section.active { display: block; }
+    .prest-nav { margin-bottom: 24px; }
+    .prest-btn.active { background: #007BFF; color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Contenedor global para notificaciones -->
+  <div id="mensaje-global" class="mensaje"></div>
+
+  <header class="prest-header">
+    <h1>Gestión de Préstamos</h1>
+    <nav class="prest-nav">
+      <button data-target="lista-prestamos" id="btn-listar" class="prest-btn active">Lista de Préstamos</button>
+      <button data-target="form-agregar" id="btn-agregar" class="prest-btn">Agregar</button>
+      <button data-target="form-actualizar" id="btn-actualizar" class="prest-btn">Actualizar</button>
+      <button data-target="form-eliminar" id="btn-eliminar" class="prest-btn">Eliminar</button>
+      <a href="../index.html" class="prest-btn home-btn" title="Menú principal">&#127968;</a>
+    </nav>
+  </header>
+
+  <main class="prest-main">
+    <!-- Lista de préstamos -->
+    <section id="lista-prestamos" class="prest-section active">
+      <h2>Lista de Préstamos</h2>
+      <table id="tabla-prestamos">
+        <thead>
+          <tr>
+            <th>ID Préstamo</th>
+            <th>ID Herramienta</th>
+            <th>ID Empleado</th>
+            <th>Fecha Préstamo</th>
+            <th>Fecha Devolución</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Formulario Agregar -->
+    <section id="form-agregar" class="prest-section">
+      <h2>Agregar Préstamo</h2>
+      <form id="agregar-prestamo">
+        <input type="number" name="id_herramienta" placeholder="ID Herramienta" required min="1">
+        <input type="number" name="id_empleado" placeholder="ID Empleado" required min="1">
+        <input type="date" name="fecha_prestamo" required>
+        <input type="date" name="fecha_devolucion" required>
+        <select name="estado" required>
+          <option value="">-- Estado --</option>
+          <option value="Activo">Activo</option>
+          <option value="Devuelto">Devuelto</option>
+        </select>
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <!-- Formulario Actualizar -->
+    <section id="form-actualizar" class="prest-section">
+      <h2>Actualizar Préstamo</h2>
+      <form id="actualizar-prestamo">
+        <input type="number" name="id_prestamo" placeholder="ID Préstamo" required min="1">
+        <input type="number" name="id_herramienta" placeholder="Nuevo ID Herramienta" min="1">
+        <input type="number" name="id_empleado" placeholder="Nuevo ID Empleado" min="1">
+        <input type="date" name="fecha_prestamo">
+        <input type="date" name="fecha_devolucion">
+        <select name="estado">
+          <option value="">-- Nuevo Estado --</option>
+          <option value="Activo">Activo</option>
+          <option value="Devuelto">Devuelto</option>
+        </select>
+        <button type="submit">Actualizar</button>
+      </form>
+    </section>
+
+    <!-- Formulario Eliminar (borrado lógico) -->
+    <section id="form-eliminar" class="prest-section">
+      <h2>Eliminar Préstamo (Borrado lógico)</h2>
+      <form id="eliminar-prestamo">
+        <input type="number" name="id_prestamo" placeholder="ID Préstamo" required min="1">
+        <button type="submit">Eliminar</button>
+      </form>
+
+      <p class="info-borrado">
+        * El préstamo no se elimina físicamente, solo se marca como inactivo.
+      </p>
+    </section>
+  </main>
+
+  <script src="../../JS/prestamosh.js"></script>
+</body>
+</html>

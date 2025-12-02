@@ -1,0 +1,87 @@
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>Proveedores | Panel CRUD</title>  
+  <link rel="stylesheet" href="../../CSS/provedor.css" />  
+  <style>  
+    /* Oculta todas las secciones excepto la activa */  
+    .prov-section { display: none; margin-bottom: 32px; }  
+    .prov-section.active { display: block; }  
+    .prov-nav { margin-bottom: 24px; }  
+  </style>  
+</head>  
+<body>  
+  <!-- Contenedor global para notificaciones -->
+  <div id="mensaje-global" class="mensaje"></div>  
+
+  <header class="prov-header">  
+    <h1>Gestión de Proveedores</h1>  
+    <nav class="prov-nav">  
+      <button id="btn-listar" class="prov-btn active">Lista de Proveedores</button>  
+      <button id="btn-agregar" class="prov-btn">Agregar</button>  
+      <button id="btn-actualizar" class="prov-btn">Actualizar</button>  
+      <button id="btn-eliminar" class="prov-btn">Eliminar</button>  
+      <a href="../index.html" class="prov-btn home-btn" title="Menú principal">&#127968;</a>  
+    </nav>  
+  </header>  
+
+  <main class="prov-main">  
+    <!-- Lista de proveedores -->  
+    <section id="lista-proveedores" class="prov-section active">  
+      <h2>Lista de Proveedores</h2>  
+      <table id="tabla-proveedores">  
+        <thead>  
+          <tr>  
+            <th>ID</th>  
+            <th>Nombre</th>  
+            <th>Dirección</th>  
+            <th>Contacto</th>  
+            <th>Estatus</th>  
+          </tr>  
+        </thead>  
+        <tbody></tbody>  
+      </table>  
+    </section>  
+
+    <!-- Formulario Agregar -->  
+    <section id="form-agregar" class="prov-section">  
+      <h2>Agregar Proveedor</h2>  
+      <form id="agregar-proveedor">  
+        <input type="text" name="nombre" placeholder="Nombre" required>  
+        <input type="text" name="direccion" placeholder="Dirección" required>  
+        <input type="text" name="contacto" placeholder="Número de contacto" required>  
+        <button type="submit">Agregar</button>  
+      </form>  
+    </section>  
+
+    <!-- Formulario Actualizar -->  
+    <section id="form-actualizar" class="prov-section">  
+      <h2>Actualizar Proveedor</h2>  
+      <form id="actualizar-proveedor">  
+        <input type="number" name="id" placeholder="ID Proveedor" required min="1" step="1">  
+        <input type="text" name="nombre" placeholder="Nuevo Nombre">  
+        <input type="text" name="direccion" placeholder="Nueva Dirección">  
+        <input type="text" name="contacto" placeholder="Nuevo Contacto">  
+        <button type="submit">Actualizar</button>  
+      </form>  
+    </section>  
+
+    <!-- Formulario Eliminar (borrado lógico) -->  
+    <section id="form-eliminar" class="prov-section">  
+      <h2>Eliminar Proveedor (Borrado lógico)</h2>  
+      <form id="eliminar-proveedor">  
+        <input type="number" name="id" placeholder="ID Proveedor" required>  
+        <button type="submit">Eliminar</button>  
+      </form>  
+
+      <p class="info-borrado">  
+        * El proveedor no se elimina físicamente, solo se marca como inactivo.  
+      </p>  
+    </section>  
+  </main>  
+
+  <script src="../../JS/provedor.js"></script>  
+</body>  
+</html>

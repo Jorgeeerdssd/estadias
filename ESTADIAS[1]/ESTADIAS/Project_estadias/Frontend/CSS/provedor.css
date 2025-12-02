@@ -1,0 +1,201 @@
+/* Panel Proveedores CRUD */
+body {
+  background: linear-gradient(120deg, #e3f6f5 0%, #6ad3f7 100%);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.prov-header {
+  width: 100%;
+  background: #283593;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.prov-header h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin: 0;
+  padding: 18px 0 8px 0;
+  letter-spacing: 1px;
+}
+
+.prov-nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  background: #3949ab;
+}
+
+.prov-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.prov-btn.active,
+.prov-btn:hover {
+  background: #ffd600;
+  color: #283593;
+  font-weight: bold;
+}
+
+.prov-btn.logout {
+  background: #d32f2f;
+  color: #fff;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.prov-btn.logout:hover {
+  background: #b71c1c;
+  color: #ffd600;
+}
+
+.prov-main {
+  max-width: 900px;
+  margin: 36px auto 0 auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.prov-section {
+  margin-bottom: 32px;
+  display: none; /* Oculta todas las secciones excepto la activa */
+}
+
+.prov-section.active {
+  display: block;
+}
+
+.prov-section h2 {
+  color: #283593;
+  margin-bottom: 18px;
+  font-size: 1.2rem;
+}
+
+#tabla-proveedores {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+  background: #f8fbff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(41,192,192,0.08);
+}
+
+#tabla-proveedores th, #tabla-proveedores td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+  vertical-align: middle;   /* <--- centrado vertical */
+}
+
+#tabla-proveedores th {
+  background: #283593;
+  color: #fff;
+  font-weight: 600;
+}
+
+#tabla-proveedores tr:last-child td {
+  border-bottom: none;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+form input, form select, form button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #bdbdbd;
+  font-size: 1rem;
+}
+
+form button {
+  background: #283593;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+form button:hover {
+  background: #ffd600;
+  color: #283593;
+}
+
+.home-btn {
+  background: #00796b;
+  color: #fff;
+  font-size: 1.3rem;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.home-btn:hover {
+  background: #ffd600;
+  color: #283593;
+}
+
+.info-borrado {
+  font-size: 0.95rem;
+  color: #d32f2f;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .prov-main {
+    max-width: 98vw;
+    padding: 10px;
+  }
+  form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}
+
+.mensaje {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  z-index: 9999;
+  display: none;
+  transition: opacity 0.3s ease;
+}
+.mensaje.exito {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.mensaje.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}

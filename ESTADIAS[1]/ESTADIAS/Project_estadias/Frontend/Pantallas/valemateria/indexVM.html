@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vales de Materia | Panel CRUD</title>
+  <link rel="stylesheet" href="../../CSS/valeMateria.css">
+</head>
+<body>
+  <header class="vm-header">
+    <h1>Gestión de Vales de Materia</h1>
+    <nav class="vm-nav">
+      <button id="btn-listar" class="vm-btn active">Lista de Vales</button>
+      <button id="btn-agregar" class="vm-btn">Agregar</button>
+      <button id="btn-actualizar" class="vm-btn">Actualizar</button>
+      <button id="btn-eliminar" class="vm-btn">Eliminar</button>
+      <a href="../index.html" class="home-btn">🏠</a>
+    </nav>
+  </header>
+
+  <main class="vm-main">
+    <!-- LISTAR -->
+    <section id="lista-vales" class="vm-section active">
+      <h2>Lista de Vales de Materia</h2>
+      <table id="tabla-vm">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ID Usuario</th>
+            <th>ID Material</th>
+            <th>Número de Piezas</th>
+            <th>Fecha</th>
+            <th>Estatus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="6">Cargando datos...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- AGREGAR -->
+    <section id="form-agregar" class="vm-section">
+      <h2>Agregar Vale</h2>
+      <form id="agregar-vm">
+        <input type="number" name="id_u" placeholder="ID Usuario" required>
+        <input type="number" name="id_m" placeholder="ID Material" required>
+        <input type="number" name="numero_piezas" placeholder="Número de Piezas" required>
+        <input type="date" name="fecha" required>
+        <select name="estatus" required>
+          <option value="1">Activo</option>
+          <option value="0">Inactivo</option>
+        </select>
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <!-- ACTUALIZAR -->
+    <section id="form-actualizar" class="vm-section">
+      <h2>Actualizar Vale</h2>
+      <form id="actualizar-vm">
+        <input type="number" name="id" placeholder="ID Vale" required>
+        <input type="number" name="id_u" placeholder="ID Usuario">
+        <input type="number" name="id_m" placeholder="ID Material">
+        <input type="number" name="numero_piezas" placeholder="Número de Piezas">
+        <input type="date" name="fecha">
+        <select name="estatus">
+          <option value="1">Activo</option>
+          <option value="0">Inactivo</option>
+        </select>
+        <button type="submit">Actualizar</button>
+      </form>
+    </section>
+
+    <!-- ELIMINAR -->
+    <section id="form-eliminar" class="vm-section">
+      <h2>Eliminar Vale</h2>
+      <form id="eliminar-vm">
+        <input type="number" name="id" placeholder="ID Vale a eliminar" required>
+        <button type="submit">Eliminar</button>
+      </form>
+      <p class="info-borrado">* Eliminación lógica, el registro queda marcado como inactivo.</p>
+    </section>
+  </main>
+
+  <script src="../../JS/valeMateria.js"></script>
+</body>
+</html>

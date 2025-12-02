@@ -1,0 +1,149 @@
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>Usuarios | Panel CRUD</title>  
+  <link rel="stylesheet" href="../../CSS/usuario.css" />  
+  <style>  
+    .usuario-section { display: none; margin-bottom: 32px; }  
+    .usuario-section.active { display: block; }  
+    .usuario-nav { margin-bottom: 24px; }  
+    .usuario-btn.active { background: #007BFF; color: #fff; }  
+  </style>  
+</head>  
+<body>  
+  <div id="mensaje-global"></div>  
+
+  <header class="usuario-header">  
+    <h1>Gestión de Usuarios</h1>  
+    <nav class="usuario-nav">  
+      <button id="btn-listar" class="usuario-btn active">Lista de Usuarios</button>  
+      <button id="btn-agregar" class="usuario-btn">Agregar</button>  
+      <button id="btn-actualizar" class="usuario-btn">Actualizar</button>  
+      <button id="btn-eliminar" class="usuario-btn">Eliminar</button>  
+      <a href="../index.html" class="usuario-btn home-btn" title="Menú principal">&#127968;</a>  
+    </nav>  
+  </header>  
+
+  <main class="usuario-main">  
+    <!-- Lista -->  
+    <section id="lista-usuarios" class="usuario-section active">  
+      <h2>Lista de Usuarios</h2>  
+      <div class="table-container">  
+        <table id="tabla-usuarios">  
+          <thead>  
+            <tr>  
+              <th>ID</th><th>Nombres</th><th>Apellido P</th><th>Apellido M</th>  
+              <th>Celular</th><th>Dirección</th><th>Núm. Seguro</th>  
+              <th>Emergencia</th><th>Rol</th><th>Estatus</th><th>Correo</th>  
+            </tr>  
+          </thead>  
+          <tbody></tbody>  
+        </table>  
+      </div>  
+    </section>  
+
+    <!-- Agregar -->  
+    <section id="seccion-agregar" class="usuario-section">  
+      <h2>Agregar Usuario</h2>  
+      <form id="form-agregar">  
+        <label for="nombres">Nombres:</label>  
+        <input id="nombres" name="nombres" required>  
+
+        <label for="apellido_p">Apellido Paterno:</label>  
+        <input id="apellido_p" name="apellido_p" required>  
+
+        <label for="apellido_m">Apellido Materno:</label>  
+        <input id="apellido_m" name="apellido_m" required>  
+
+        <label for="numero_celular">Número de Celular:</label>  
+        <input id="numero_celular" name="numero_celular" maxlength="15" required>  
+
+        <label for="direccion">Dirección:</label>  
+        <input id="direccion" name="direccion" maxlength="150" required>  
+
+        <label for="numero_seguro">Número de Seguro:</label>  
+        <input id="numero_seguro" name="numero_seguro" maxlength="50">  
+
+        <label for="contacto_emergencia">Contacto de Emergencia:</label>  
+        <input id="contacto_emergencia" name="contacto_emergencia" maxlength="15">  
+
+        <label for="rol">Rol:</label>  
+        <input id="rol" name="rol" required>  
+
+        <input type="hidden" name="estatus" value="1">  
+
+        <label for="correo">Correo:</label>  
+        <input id="correo" type="email" name="correo" required>  
+
+        <label for="contraseña">Contraseña:</label>  
+        <input id="contraseña" type="password" name="contraseña" required>  
+
+        <button type="submit">Agregar</button>  
+      </form>  
+    </section>  
+
+    <!-- Actualizar -->  
+    <section id="seccion-actualizar" class="usuario-section">  
+      <h2>Actualizar Usuario</h2>  
+      <form id="form-actualizar">  
+        <label for="id_u">ID Usuario:</label>  
+        <input id="id_u" type="number" name="id_u" required min="1">  
+
+        <label for="nombres_act">Nuevo Nombre:</label>  
+        <input id="nombres_act" name="nombres">  
+
+        <label for="apellido_p_act">Nuevo Apellido Paterno:</label>  
+        <input id="apellido_p_act" name="apellido_p">  
+
+        <label for="apellido_m_act">Nuevo Apellido Materno:</label>  
+        <input id="apellido_m_act" name="apellido_m">  
+
+        <label for="numero_celular_act">Nuevo Celular:</label>  
+        <input id="numero_celular_act" name="numero_celular" maxlength="15">  
+
+        <label for="direccion_act">Nueva Dirección:</label>  
+        <input id="direccion_act" name="direccion" maxlength="150">  
+
+        <label for="numero_seguro_act">Nuevo Número de Seguro:</label>  
+        <input id="numero_seguro_act" name="numero_seguro" maxlength="50">  
+
+        <label for="contacto_emergencia_act">Nuevo Contacto Emergencia:</label>  
+        <input id="contacto_emergencia_act" name="contacto_emergencia" maxlength="15">  
+
+        <label for="rol_act">Nuevo Rol:</label>  
+        <input id="rol_act" name="rol">  
+
+        <label for="estatus-act">Estatus:</label>  
+        <select name="estatus" id="estatus-act">  
+          <option value="">(sin cambio)</option>  
+          <option value="1">Activo</option>  
+          <option value="0">Inactivo</option>  
+        </select>  
+
+        <label for="correo_act">Nuevo Correo:</label>  
+        <input id="correo_act" type="email" name="correo">  
+
+        <label for="contraseña_act">Nueva Contraseña:</label>  
+        <input id="contraseña_act" type="password" name="contraseña">  
+
+        <button type="submit">Actualizar</button>  
+      </form>  
+    </section>  
+
+    <!-- Eliminar -->  
+    <section id="seccion-eliminar" class="usuario-section">  
+      <h2>Eliminar Usuario (Borrado lógico)</h2>  
+      <form id="form-eliminar">  
+        <label for="id_u_del">ID Usuario:</label>  
+        <input id="id_u_del" type="number" name="id_u" required min="1">  
+        <button type="submit">Eliminar</button>  
+      </form>  
+      <p>*El usuario no se elimina físicamente, solo se marca como inactivo.</p>  
+    </section>  
+  </main>  
+
+  <script src="../../JS/usuario.js"></script>  
+</body>  
+</html>
